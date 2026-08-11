@@ -1,0 +1,9 @@
+{
+  "name": "Shadow Coin Vault",
+  "short_name": "Shadow Vault",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#060606",
+  "theme_color": "#080808",
+  "icons": [{"src":"assets/shadow-coin-vault.png","sizes":"512x512","type":"image/png"}]
+}

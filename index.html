@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#080808">
+  <meta name="description" content="Shadow Coin Vault — offline Coins & PKR ledger">
+  <title>Shadow Coin Vault</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="assets/shadow-coin-vault.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <img id="brandLogo" src="assets/shadow-coin-vault.png" alt="Shadow Coin Vault">
+        <div><b>SHADOW</b><span>COIN VAULT</span></div>
+      </div>
+      <div class="top-actions">
+        <button class="ghost" id="backupBtn">Backup</button>
+        <label class="ghost file-btn">Import<input id="importFile" type="file" accept=".json"></label>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-copy">
+          <div class="badge">VIP • OFFLINE LEDGER</div>
+          <h1>Shadow Coin Vault</h1>
+          <p>Coins, PKR, Buy, Sell & Profit — all in one secure offline place.</p>
+        </div>
+        <label class="hero-pic" title="Change Home Picture">
+          <img id="homeLogo" src="assets/shadow-coin-vault.png" alt="Home picture">
+          <input id="logoInput" type="file" accept="image/*">
+          <span>Change Picture</span>
+        </label>
+      </section>
+
+      <section class="summary-grid">
+        <article class="stat-card"><small>COINS BALANCE</small><strong id="coinBalance">0</strong><span>coins</span></article>
+        <article class="stat-card"><small>PKR POSITION</small><strong id="pkrBalance">₨ 0</strong><span>net cash</span></article>
+        <article class="stat-card"><small>REALIZED PROFIT</small><strong id="profitBalance">₨ 0</strong><span>buy vs sell</span></article>
+        <article class="stat-card"><small>TOTAL DEALS</small><strong id="dealCount">0</strong><span>records</span></article>
+      </section>
+
+      <nav class="tabs">
+        <button class="tab active" data-tab="home">Home</button>
+        <button class="tab" data-tab="calculator">Calculator</button>
+        <button class="tab" data-tab="rates">Rates</button>
+        <button class="tab" data-tab="ledger">Ledger</button>
+        <button class="tab" data-tab="settings">Settings</button>
+      </nav>
+
+      <section id="home" class="panel active">
+        <div class="two-col">
+          <article class="card">
+            <div class="card-head"><h2>Quick Conversion</h2><span class="live-dot">OFFLINE</span></div>
+            <div class="switch" id="conversionMode">
+              <button class="active" data-mode="c2p">Coins → PKR</button>
+              <button data-mode="p2c">PKR → Coins</button>
+            </div>
+            <label id="convertLabel">Coins</label>
+            <input id="convertAmount" class="big-input" type="number" min="0" step="any" placeholder="100000">
+            <div class="rate-select">
+              <label>Rate Type</label>
+              <select id="convertRateType"><option value="sell">SELL</option><option value="buy">BUY</option></select>
+            </div>
+            <div class="rate-hint">Rate: <b id="convertRate">0</b> PKR / 100,000 coins</div>
+            <div class="result"><span>Result</span><b id="convertResult">₨ 0</b></div>
+          </article>
+
+          <article class="card">
+            <div class="card-head"><h2>New Deal</h2><span>Save to Ledger</span></div>
+            <div class="switch" id="dealType">
+              <button class="active" data-type="buy">BUY</button>
+              <button data-type="sell">SELL</button>
+            </div>
+            <label>Coins</label>
+            <input id="dealCoins" type="number" min="0" step="any" placeholder="100000">
+            <label>PKR</label>
+            <input id="dealPkr" type="number" min="0" step="any" placeholder="0">
+            <label>Note (optional)</label>
+            <input id="dealNote" type="text" maxlength="80" placeholder="Customer / reference">
+            <button id="saveDeal" class="primary">＋ Save Deal</button>
+          </article>
+        </div>
+
+        <div class="two-col">
+          <article class="card">
+            <div class="card-head"><h2>Today's Snapshot</h2></div>
+            <div class="mini-list">
+              <div><span>Buy volume</span><b id="todayBuy">0 coins</b></div>
+              <div><span>Sell volume</span><b id="todaySell">0 coins</b></div>
+              <div><span>Buy PKR</span><b id="todayBuyPkr">₨ 0</b></div>
+              <div><span>Sell PKR</span><b id="todaySellPkr">₨ 0</b></div>
+            </div>
+          </article>
+          <article class="card">
+            <div class="card-head"><h2>How Profit Works</h2></div>
+            <p class="muted">For matched coins, profit is calculated from your average buy cost and actual sell proceeds. The ledger keeps every transaction so you can audit the numbers later.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="calculator" class="panel">
+        <article class="card">
+          <div class="card-head"><h2>Advanced Calculator</h2><span>100,000 coin base</span></div>
+          <div class="calc-grid">
+            <div>
+              <label>Coins</label><input id="calcCoins" type="number" min="0" step="any" value="100000">
+            </div>
+            <div>
+              <label>Rate Type</label><select id="calcRateType"><option value="buy">BUY</option><option value="sell">SELL</option></select>
+            </div>
+            <div>
+              <label>Custom Rate (optional)</label><input id="calcRate" type="number" min="0" step="any" placeholder="Use selected rate">
+            </div>
+            <div>
+              <label>PKR</label><input id="calcPkr" type="number" min="0" step="any" placeholder="0">
+            </div>
+          </div>
+          <div class="calc-actions">
+            <button class="primary" id="coinsToPkrBtn">Coins → PKR</button>
+            <button class="secondary" id="pkrToCoinsBtn">PKR → Coins</button>
+          </div>
+          <div class="result large"><span>Calculated Result</span><b id="calcResult">0</b></div>
+        </article>
+      </section>
+
+      <section id="rates" class="panel">
+        <article class="card">
+          <div class="card-head"><h2>Rate Manager</h2><span>Per 100,000 coins</span></div>
+          <div class="two-col">
+            <div><label>BUY Rate (PKR)</label><input id="buyRate" type="number" min="0" step="any"></div>
+            <div><label>SELL Rate (PKR)</label><input id="sellRate" type="number" min="0" step="any"></div>
+          </div>
+          <button class="primary" id="saveRates">Save Rates</button>
+          <div class="rate-cards">
+            <div><small>BUY</small><b id="buyPreview">₨ 0</b></div>
+            <div><small>SELL</small><b id="sellPreview">₨ 0</b></div>
+            <div><small>SPREAD</small><b id="spreadPreview">₨ 0</b></div>
+          </div>
+        </article>
+      </section>
+
+      <section id="ledger" class="panel">
+        <article class="card">
+          <div class="card-head"><h2>Transaction Ledger</h2><button class="danger" id="clearLedger">Clear All</button></div>
+          <div id="ledgerList" class="ledger"></div>
+        </article>
+      </section>
+
+      <section id="settings" class="panel">
+        <article class="card">
+          <div class="card-head"><h2>Settings & Data</h2></div>
+          <label>App Name</label><input id="appName" type="text" value="Shadow Coin Vault" maxlength="40">
+          <label>Currency Symbol</label><input id="currencySymbol" type="text" value="₨" maxlength="4">
+          <button class="primary" id="saveSettings">Save Settings</button>
+          <hr>
+          <p class="muted">Everything is stored locally in your browser. No server or internet connection is required for the ledger.</p>
+          <div class="data-actions">
+            <button class="secondary" id="backupBtn2">Export Backup JSON</button>
+            <label class="secondary file-btn">Import Backup<input id="importFile2" type="file" accept=".json"></label>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <footer>Shadow Coin Vault • Private • Offline • VIP</footer>
+  </div>
+
+  <div id="toast" class="toast"></div>
+  <script src="app.js"></script>
+</body>
+</html>
